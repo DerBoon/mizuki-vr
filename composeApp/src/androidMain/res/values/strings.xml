@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="utility_loading">Loading…</string>
+    <string name="utility_webview_error">WebView not available: %1$s</string>
+    <string name="utility_copied">Copied!</string>
+    <string name="crash_title">Something went wrong</string>
+    <string name="crash_subtitle">The app crashed unexpectedly. The crash report has been sent automatically.</string>
+    <string name="crash_sending">Sending…</string>
+    <string name="crash_send_failed">Failed — tap to retry</string>
+    <string name="crash_sent">Sent ✓</string>
+</resources>

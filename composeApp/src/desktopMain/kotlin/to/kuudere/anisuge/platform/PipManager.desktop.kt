@@ -1,0 +1,13 @@
+package com.r3ap3redit.anisurgex.platform
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+
+@Composable
+actual fun rememberPipManager(): PipManager = remember {
+    PipManager(
+        isAvailable = false,
+        isActive = false,
+        requestPip = { _, _ -> },
+    )
+}

@@ -1,0 +1,83 @@
+# Gradle
+
+
+.gradle
+/build
+/composeApp/build/
+/iosApp/build/
+/iosApp/iosApp.xcodeproj/
+/iosApp/*.xcworkspace/
+/Anisurge-V2-site/
+/Anisurge-v2-site/
+# Kotlin / KMP
+.kotlin
+**/build/
+*.iml
+*.ipr
+*.iws
+.idea/
+/bin/
+**/bin/
+.claude/
+#api.md
+AniSurge/
+# Local service clones and workspace repositories (never commit into App)
+/services/
+/.v2c/
+/.zcode/
+/app/
+# Legacy sibling path (pre-move)
+/anisurge-extensions/
+anisurge-extensions/
+/diff-app/
+# Signing & Secrets
+key.properties
+local.properties
+.env.local
+signing/*.jks
+signing/*.pfx
+**/*.jks
+**/*.pfx
+.cursor/
+# Firebase
+
+# Desktop Distributions
+/composeApp/build/compose/binaries/
+/arch_build/
+*.pkg.tar.zst
+*.deb
+*.rpm
+*.apk
+*.zip
+
+# Large Binaries
+**/*.dll
+**/*.so
+**/*.so.*
+**/*.dylib
+**/*.exe
+# CI/local libmpv tree (scripts/bundle-linux-libmpv.sh) — ~150MB, not for git
+composeApp/src/desktopMain/resources/native/linux/
+
+# Android specifics
+.externalNativeBuild
+.cxx
+/captures/
+
+/ref/
+/App-fl/
+# Staged jpackage app-resources binaries (built by prepare*AppResources; not for git)
+# Keep packaging/app-resources/README.md tracked; ignore staged payloads only.
+composeApp/packaging/app-resources/windows/**
+!composeApp/packaging/app-resources/windows/
+composeApp/packaging/app-resources/linux/**
+!composeApp/packaging/app-resources/linux/
+!composeApp/packaging/app-resources/linux/mpv/
+composeApp/packaging/app-resources/linux/mpv/**
+composeApp/packaging/app-resources/common/**
+!composeApp/packaging/app-resources/README.md
+
+# Local-only working artifacts
+/.mimosa/
+/lumen/
+/bug.mp4

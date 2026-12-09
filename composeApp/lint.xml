@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<lint>
+    <!-- Upgrade suggestions are reviewed separately from this compatibility-preserving cleanup. -->
+    <issue id="GradleDependency,NewerVersionAvailable,AndroidGradlePluginVersion,OldTargetApi">
+        <ignore path="build.gradle.kts" />
+        <ignore path="../gradle/libs.versions.toml" />
+        <ignore path="../gradle.properties" />
+        <ignore path="../settings.gradle.kts" />
+        <ignore path="../gradle/wrapper/gradle-wrapper.properties" />
+    </issue>
+    <!-- Vendor x86_64 binaries: changing/removing the download remuxer is outside this cleanup.
+         This documents an existing 16 KB page-size limitation; it does not fix the binaries. -->
+    <issue id="Aligned16KB">
+        <ignore regexp=".*(net.java.dev.jna:jna:5.14.0|com.github.microshow:RxFFmpeg:4.9.0|jna-5\.14\.0|RxFFmpeg-4\.9\.0).*" />
+    </issue>
+    <!-- This vendor registry uses a removed Kotlin UAST method. Only its two lifecycle
+         rules are skipped by lint; Android/platform/Compose checks continue to run. -->
+    <issue id="ObsoleteLintCustomCheck">
+        <ignore regexp="(?s).*androidx.lifecycle.lint.LifecycleRuntimeIssueRegistry.*" />
+    </issue>
+    <!-- Preserve the generated brand icons and the Android TV launch banner. -->
+    <issue id="IconLauncherShape,IconDuplicates">
+        <ignore path="src/androidMain/res/mipmap-*/ic_launcher*.png" />
+    </issue>
+    <issue id="IconLocation">
+        <ignore path="src/androidMain/res/drawable/tv_banner.png" />
+    </issue>
+    <!-- TV flavor intentionally requests landscape; phone flavor is unspecified. -->
+    <issue id="DiscouragedApi">
+        <ignore path="src/androidMain/AndroidManifest.xml" regexp=".*Fixed screen orientations.*" />
+    </issue>
+</lint>

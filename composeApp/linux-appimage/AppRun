@@ -1,0 +1,27 @@
+#!/bin/sh
+# AppImage entry — set bundled libmpv on LD_LIBRARY_PATH, then launch jpackage binary.
+SELF=$(dirname "$(readlink -f "$0")")
+
+# Preferred: inject puts codecs here; app-resources also unpacks under lib/app/resources/mpv
+for d in \
+  "$SELF/lib/mpv" \
+  "$SELF/lib/app/resources/mpv" \
+  "$SELF/lib/app/resources" \
+  "$SELF/app/resources/mpv" \
+  "$SELF/app/resources"
+do
+  if [ -d "$d" ]; then
+    export LD_LIBRARY_PATH="$d${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+  fi
+done
+
+# jpackage binary name follows packageName = AniSurgeX
+for bin in AniSurgeX Anisurge anisurgex AniSurge; do
+  if [ -x "$SELF/bin/$bin" ]; then
+    exec "$SELF/bin/$bin" "$@"
+  fi
+done
+
+echo "AniSurgeX: no launcher found under $SELF/bin" >&2
+ls -la "$SELF/bin" 2>/dev/null || true
+exit 1
