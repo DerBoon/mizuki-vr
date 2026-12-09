@@ -17,6 +17,7 @@ val SETTINGS_SEARCH_ENTRIES = listOf(
     SettingsSearchEntry("developer", "Developer tools", "System", listOf("debug", "logs", "capture", "diagnostics"), SettingsTab.Developer),
     SettingsSearchEntry("service-status", "Service status", "System", listOf("health", "outage", "availability", "server status"), SettingsTab.Status),
     SettingsSearchEntry("default-audio", "Default audio", "Preferences", listOf("sub", "dub", "language", "playback"), SettingsTab.Preferences),
+    SettingsSearchEntry("vr-panel", "VR panel", "Preferences", listOf("vr", "quest", "follow", "anchor", "pin", "opacity", "panel", "window"), SettingsTab.Preferences),
     SettingsSearchEntry("autoplay", "Auto play", "Preferences", listOf("playback", "episode"), SettingsTab.Preferences),
     SettingsSearchEntry("autonext", "Auto next episode", "Preferences", listOf("playback", "next"), SettingsTab.Preferences),
     SettingsSearchEntry("skip-intro", "Skip intro", "Preferences", listOf("opening", "aniskip"), SettingsTab.Preferences),

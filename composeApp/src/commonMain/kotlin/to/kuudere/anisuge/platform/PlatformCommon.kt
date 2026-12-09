@@ -18,6 +18,24 @@ expect val isQuestBuild: Boolean
  * password-type fields inside the embedded panel, so a plain text keyboard is used there
  * (the field is still masked via PasswordVisualTransformation).
  */
+/**
+ * Masks password input. On Quest a plain bullet mask is used instead of
+ * PasswordVisualTransformation: the latter marks the field as a password field for the
+ * system (secure input / autofill), and the Quest keyboard then doesn't type into the
+ * embedded panel.
+ */
+fun passwordVisualTransformation(): androidx.compose.ui.text.input.VisualTransformation =
+    if (isQuestBuild) BulletMaskTransformation
+    else androidx.compose.ui.text.input.PasswordVisualTransformation()
+
+private object BulletMaskTransformation : androidx.compose.ui.text.input.VisualTransformation {
+    override fun filter(text: androidx.compose.ui.text.AnnotatedString): androidx.compose.ui.text.input.TransformedText =
+        androidx.compose.ui.text.input.TransformedText(
+            androidx.compose.ui.text.AnnotatedString("\u2022".repeat(text.text.length)),
+            androidx.compose.ui.text.input.OffsetMapping.Identity,
+        )
+}
+
 val passwordKeyboardType: androidx.compose.ui.text.input.KeyboardType
     get() = if (isQuestBuild) androidx.compose.ui.text.input.KeyboardType.Text
     else androidx.compose.ui.text.input.KeyboardType.Password

@@ -1642,7 +1642,7 @@ private fun NetflixTextField(
                 fontWeight = FontWeight.Normal,
             ),
             singleLine = true,
-            visualTransformation = if (isPassword && !showPassword) PasswordVisualTransformation() else VisualTransformation.None,
+            visualTransformation = if (isPassword && !showPassword) com.r3ap3redit.anisurgex.platform.passwordVisualTransformation() else VisualTransformation.None,
             keyboardOptions = KeyboardOptions(keyboardType = keyboardType, imeAction = imeAction),
             keyboardActions = KeyboardActions(onAny = { onImeAction() }),
             interactionSource = interactionSource,

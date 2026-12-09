@@ -1714,7 +1714,7 @@ internal fun W2gPasscodeDialog(
                         letterSpacing = 4.sp,
                     ),
                     cursorBrush = SolidColor(W2Amber),
-                    visualTransformation = PasswordVisualTransformation(),
+                    visualTransformation = com.r3ap3redit.anisurgex.platform.passwordVisualTransformation(),
                     keyboardOptions = KeyboardOptions(
                         keyboardType = com.r3ap3redit.anisurgex.platform.passwordKeyboardType,
                         imeAction = ImeAction.Done,

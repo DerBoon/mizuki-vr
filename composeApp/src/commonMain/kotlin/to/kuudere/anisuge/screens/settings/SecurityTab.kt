@@ -821,7 +821,7 @@ private fun SecurityField(
         onValueChange = onValueChange,
         label = { Text(label) },
         singleLine = true,
-        visualTransformation = if (password) PasswordVisualTransformation() else VisualTransformation.None,
+        visualTransformation = if (password) com.r3ap3redit.anisurgex.platform.passwordVisualTransformation() else VisualTransformation.None,
         keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
         shape = FieldShape,
         modifier = Modifier.fillMaxWidth(),

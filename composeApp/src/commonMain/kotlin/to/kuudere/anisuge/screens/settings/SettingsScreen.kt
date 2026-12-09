@@ -5314,6 +5314,15 @@ private fun PreferencesTab(
     }
 
     Column(modifier = Modifier.fillMaxWidth()) {
+        if (com.r3ap3redit.anisurgex.platform.isQuestBuild) {
+            SettingCard(
+                title = "VR panel",
+                description = "Follow mode, size, position and opacity",
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                com.r3ap3redit.anisurgex.platform.QuestPanelSettingsSection()
+            }
+        }
         NowPlayingSettingsCard(uiState, onShareNowPlayingChange, onRotateNowPlayingKey)
         SettingCard(
             title = strings.defaultAudioLanguage,
@@ -5541,14 +5550,6 @@ private fun PreferencesTab(
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 ExternalPlayerPreferences()
-            }
-        } else {
-            SettingCard(
-                title = "VR panel",
-                description = "Follow mode, size, position and opacity",
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                com.r3ap3redit.anisurgex.platform.QuestPanelSettingsSection()
             }
         }
 
@@ -6889,6 +6890,10 @@ private fun MobilePreferencesContent(
     }
 
     Column(modifier = Modifier.fillMaxWidth()) {
+        if (com.r3ap3redit.anisurgex.platform.isQuestBuild) {
+            com.r3ap3redit.anisurgex.platform.QuestPanelSettingsSection()
+            HorizontalDivider(thickness = 1.dp, color = BORDER, modifier = Modifier.padding(vertical = 16.dp))
+        }
         NowPlayingSettingsCard(uiState, onShareNowPlayingChange, onRotateNowPlayingKey)
         Text(
             strings.defaultAudioLanguage,
@@ -6969,9 +6974,6 @@ private fun MobilePreferencesContent(
         if (!com.r3ap3redit.anisurgex.platform.isQuestBuild) {
             Text("External player", color = TEXT, fontSize = 16.sp, fontWeight = FontWeight.Medium)
             ExternalPlayerPreferences(modifier = Modifier.padding(top = 12.dp))
-            HorizontalDivider(thickness = 1.dp, color = BORDER, modifier = Modifier.padding(vertical = 16.dp))
-        } else {
-            com.r3ap3redit.anisurgex.platform.QuestPanelSettingsSection()
             HorizontalDivider(thickness = 1.dp, color = BORDER, modifier = Modifier.padding(vertical = 16.dp))
         }
 
@@ -8995,7 +8997,7 @@ private fun SettingsPasswordField(
         singleLine = true,
         modifier = modifier.fillMaxWidth(),
         placeholder = { Text(placeholder, color = MUTED) },
-        visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
+        visualTransformation = if (passwordVisible) VisualTransformation.None else com.r3ap3redit.anisurgex.platform.passwordVisualTransformation(),
         trailingIcon = {
             IconButton(onClick = { passwordVisible = !passwordVisible }) {
                 Icon(
@@ -10623,7 +10625,7 @@ private fun ConnectTab(
                         placeholder = { Text("Password", color = MUTED) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth().padding(bottom = 20.dp),
-                        visualTransformation = PasswordVisualTransformation(),
+                        visualTransformation = com.r3ap3redit.anisurgex.platform.passwordVisualTransformation(),
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedTextColor = TEXT,
                             unfocusedTextColor = TEXT,

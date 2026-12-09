@@ -172,7 +172,7 @@ fun W2gCreateRoomSheet(
                             onValueChange = { password = it; error = null },
                             placeholder = "Passcode",
                             visualTransformation = if (showPassword) VisualTransformation.None
-                            else PasswordVisualTransformation(),
+                            else com.r3ap3redit.anisurgex.platform.passwordVisualTransformation(),
                             keyboardOptions = KeyboardOptions(
                                 keyboardType = com.r3ap3redit.anisurgex.platform.passwordKeyboardType,
                                 imeAction = ImeAction.Done,
