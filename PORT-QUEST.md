@@ -30,5 +30,8 @@ Private experimental port of Mizuki for Meta Quest 3.
    - `LazyFollowSystem`: yaw-only follow, 25° / 35 cm dead zone, smooth catch-up,
      1.1 m distance, 12 cm below eye height; recenter via long-press Meta button.
    - quest `minSdk = 34`.
-5. Next: follow only while a video plays (pin while browsing), toggle/pin control,
-   optional separate smaller player panel, release build (R8) to shrink the 167 MB debug APK.
+5. ✅ Panel settings (`platform/QuestPanelSettings.kt`, shared state in the same process):
+   follow/anchor, size, distance, height, sideways, opacity – Settings → "VR panel",
+   pin button in the player. Persisted in SharedPreferences `quest_panel`.
+   No orientation locks on Quest; password fields use a text keyboard on Quest.
+6. Next: verify on device; optional separate smaller player panel; release build (R8).
