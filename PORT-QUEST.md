@@ -24,4 +24,11 @@ Private experimental port of Mizuki for Meta Quest 3.
      always use the built-in player; `ExternalPlaybackService` removed via
      `src/androidQuestMain/AndroidManifest.xml`.
    - Flag: `isQuestBuild` (common `expect`, Android reads manifest meta-data `QUEST_BUILD`).
-4. Meta Spatial SDK: passthrough, Mizuki UI as panel, lazy-follow player panel with subtitles.
+4. ✅ Meta Spatial SDK 0.15 (quest flavor only, `src/androidQuest/kotlin/.../quest/`):
+   - `QuestImmersiveActivity` is the launcher (`com.oculus.intent.category.VR`), passthrough on.
+   - The unchanged `MainActivity` runs embedded as an activity panel (0.96 × 0.6 m, 1024×640 dp).
+   - `LazyFollowSystem`: yaw-only follow, 25° / 35 cm dead zone, smooth catch-up,
+     1.1 m distance, 12 cm below eye height; recenter via long-press Meta button.
+   - quest `minSdk = 34`.
+5. Next: follow only while a video plays (pin while browsing), toggle/pin control,
+   optional separate smaller player panel, release build (R8) to shrink the 167 MB debug APK.
