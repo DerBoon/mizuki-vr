@@ -259,6 +259,15 @@ kotlin {
 }
 
 afterEvaluate {
+    // Meta Spatial SDK (quest flavor only): immersive passthrough scene + lazy-follow panel.
+    listOf("questImplementation")
+        .filter { configurations.findByName(it) != null }
+        .forEach { configName ->
+            listOf("meta-spatial-sdk", "meta-spatial-sdk-toolkit", "meta-spatial-sdk-vr").forEach { artifact ->
+                dependencies.add(configName, "com.meta.spatial:$artifact:0.15.0")
+            }
+        }
+
     // Firebase Cloud Messaging (phone flavor only)
     val phoneConfigs = listOf(
         "phoneImplementation",
@@ -342,6 +351,8 @@ android {
             versionNameSuffix = "-quest"
             manifestPlaceholders["appLabel"] = "Mizuki VR"
             manifestPlaceholders["questBuild"] = "true"
+            // Meta Spatial SDK targets Horizon OS (Android 14+).
+            minSdk = 34
             // Build with :composeApp:assembleQuestDebug -Parm64Only=true (Quest 3 is arm64).
         }
     }
