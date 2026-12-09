@@ -59,6 +59,11 @@
             android:value="${forceTvUi}"
         />
 
+        <meta-data
+            android:name="com.r3ap3redit.anisurgex.QUEST_BUILD"
+            android:value="${questBuild}"
+        />
+
         <!-- Google Cast: OptionsProvider for CastContext -->
         <meta-data
             android:name="com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME"

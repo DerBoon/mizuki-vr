@@ -8,6 +8,12 @@ expect val isAndroidPlatform: Boolean
 expect val isAndroidTvPlatform: Boolean
 
 /**
+ * True for the Meta Quest build (`quest` product flavor). Used to hide features that
+ * make no sense on a headset: Cast, brightness gesture, external players.
+ */
+expect val isQuestBuild: Boolean
+
+/**
  * True when the OS window manager draws the titlebar (minimize / maximize / close).
  * In-app window chrome (DesktopTitleBar, WindowManagementButtons, drag areas) no-ops
  * so the native − □ × are not duplicated inside the app.

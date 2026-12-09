@@ -33,13 +33,13 @@ jobs:
       - name: Build arm64 debug APK
         run: |
           chmod +x gradlew
-          ./gradlew :composeApp:assemblePhoneDebug --no-daemon -Parm64Only=true
+          ./gradlew :composeApp:assembleQuestDebug --no-daemon -Parm64Only=true
 
       - name: Collect APK
         run: |
           set -euo pipefail
           shopt -s nullglob
-          apks=(composeApp/build/outputs/apk/phone/debug/*.apk)
+          apks=(composeApp/build/outputs/apk/quest/debug/*.apk)
           if [[ ${#apks[@]} -eq 0 ]]; then
             echo "::error::No APK found"; find composeApp/build/outputs -name '*.apk'; exit 1
           fi

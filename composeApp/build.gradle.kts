@@ -316,6 +316,7 @@ android {
         versionName = appVersionName
         manifestPlaceholders["appLabel"] = "Mizuki"
         manifestPlaceholders["forceTvUi"] = "false"
+        manifestPlaceholders["questBuild"] = "false"
         manifestPlaceholders["activityOrientation"] = "unspecified"
     }
 
@@ -334,10 +335,22 @@ android {
             // Separate package id (.tv) — build with :composeApp:assembleTvRelease
             // for the slim TV app (default ABI = arm64 only, ~50MB).
         }
+        create("quest") {
+            dimension = "device"
+            // Separate package id so it installs next to (not over) the regular app.
+            applicationIdSuffix = ".quest"
+            versionNameSuffix = "-quest"
+            manifestPlaceholders["appLabel"] = "Mizuki VR"
+            manifestPlaceholders["questBuild"] = "true"
+            // Build with :composeApp:assembleQuestDebug -Parm64Only=true (Quest 3 is arm64).
+        }
     }
 
     sourceSets.getByName("phone").manifest.srcFile(
         "src/androidPhoneMain/AndroidManifest.xml"
+    )
+    sourceSets.getByName("quest").manifest.srcFile(
+        "src/androidQuestMain/AndroidManifest.xml"
     )
 
     buildFeatures {
@@ -519,7 +532,10 @@ val hasGoogleServicesJson = googleServicesJsonCandidates.any { candidate ->
 // a private google-services.json is available, so local/open-source builds still compile.
 tasks.matching { it.name.endsWith("GoogleServices") }.configureEach {
     val isTvVariant = name.startsWith("processTv")
-    enabled = !isTvVariant && hasGoogleServicesJson
+    // Quest: no Google Play Services / Firebase on Horizon OS, and the .quest package id
+    // is not in google-services.json.
+    val isQuestVariant = name.startsWith("processQuest")
+    enabled = !isTvVariant && !isQuestVariant && hasGoogleServicesJson
 }
 
 compose {

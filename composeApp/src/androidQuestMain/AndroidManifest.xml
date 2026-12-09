@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Meta Quest flavor: external players are disabled, so drop their foreground service. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <application>
+        <service
+            android:name="com.r3ap3redit.anisurgex.services.ExternalPlaybackService"
+            tools:node="remove" />
+    </application>
+</manifest>

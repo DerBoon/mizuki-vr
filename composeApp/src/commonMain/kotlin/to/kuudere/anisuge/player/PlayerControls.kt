@@ -483,7 +483,7 @@ fun PlayerControls(
                                 deviceControls.setVolume(newVol.toFloat())
                                 playerState.indicatorText = "Volume: ${(newVol * 100).toInt()}%"
                             }
-                        } else {
+                        } else if (!com.r3ap3redit.anisurgex.platform.isQuestBuild) {
                             if (com.r3ap3redit.anisurgex.platform.isDesktopPlatform) {
                                 val deltaBri = delta * 150.0
                                 val newBri = (startBrightness + deltaBri).coerceIn(-100.0, 100.0)

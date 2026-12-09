@@ -5534,12 +5534,14 @@ private fun PreferencesTab(
             }
         }
 
-        SettingCard(
-            title = "External player",
-            description = "Choose an installed player for this device",
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            ExternalPlayerPreferences()
+        if (!com.r3ap3redit.anisurgex.platform.isQuestBuild) {
+            SettingCard(
+                title = "External player",
+                description = "Choose an installed player for this device",
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                ExternalPlayerPreferences()
+            }
         }
 
         if (isAndroidPlatform || isDesktopPlatform) {
@@ -6956,9 +6958,11 @@ private fun MobilePreferencesContent(
             onCheckedChange = onIncludeHentaiChange
         )
         HorizontalDivider(thickness = 1.dp, color = BORDER, modifier = Modifier.padding(vertical = 16.dp))
-        Text("External player", color = TEXT, fontSize = 16.sp, fontWeight = FontWeight.Medium)
-        ExternalPlayerPreferences(modifier = Modifier.padding(top = 12.dp))
-        HorizontalDivider(thickness = 1.dp, color = BORDER, modifier = Modifier.padding(vertical = 16.dp))
+        if (!com.r3ap3redit.anisurgex.platform.isQuestBuild) {
+            Text("External player", color = TEXT, fontSize = 16.sp, fontWeight = FontWeight.Medium)
+            ExternalPlayerPreferences(modifier = Modifier.padding(top = 12.dp))
+            HorizontalDivider(thickness = 1.dp, color = BORDER, modifier = Modifier.padding(vertical = 16.dp))
+        }
 
         if (isAndroidPlatform || isDesktopPlatform) {
             Text("Player enhancements", color = TEXT, fontSize = 16.sp, fontWeight = FontWeight.Medium)

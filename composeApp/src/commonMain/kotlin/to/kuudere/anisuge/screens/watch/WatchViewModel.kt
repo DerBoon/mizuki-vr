@@ -342,7 +342,9 @@ class WatchViewModel(
         }
         viewModelScope.launch {
             settingsStore.externalPlayerSettingsFlow.collect { settings ->
-                _uiState.update { it.copy(externalPlayerSettings = settings) }
+                // Quest build: external players are disabled; always use the built-in player.
+                val effective = if (com.r3ap3redit.anisurgex.platform.isQuestBuild) ExternalPlayerSettings() else settings
+                _uiState.update { it.copy(externalPlayerSettings = effective) }
             }
         }
         viewModelScope.launch { settingsStore.autoPlayFlow.collect { v -> _uiState.update { it.copy(autoPlay = v) } } }

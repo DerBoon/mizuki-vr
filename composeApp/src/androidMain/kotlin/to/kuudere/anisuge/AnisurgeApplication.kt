@@ -107,7 +107,8 @@ class AnisurgeApplication : Application() {
 
         // Warm Google Cast context early so the device picker is ready on the watch screen.
         // Failures are non-fatal (e.g. missing Play Services on some devices).
-        try {
+        // Quest build: Cast is disabled, so skip the Play Services lookup entirely.
+        if (!com.r3ap3redit.anisurgex.platform.isQuestBuild) try {
             com.google.android.gms.cast.framework.CastContext.getSharedInstance(this)
         } catch (e: Exception) {
             android.util.Log.w("AnisurgeCast", "CastContext init skipped: ${e.message}")

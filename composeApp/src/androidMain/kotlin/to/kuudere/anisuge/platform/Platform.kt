@@ -41,6 +41,21 @@ actual val isDesktopPlatform: Boolean = false
 actual val isAndroidPlatform: Boolean = true
 actual val usesNativeWindowDecorations: Boolean = false
 actual val desktopMouseNavEvents: kotlinx.coroutines.flow.Flow<DesktopMouseNav> = kotlinx.coroutines.flow.emptyFlow()
+actual val isQuestBuild: Boolean by lazy {
+    runCatching {
+        val packageManager = androidAppContext.packageManager
+        val appInfo = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            packageManager.getApplicationInfo(
+                androidAppContext.packageName,
+                PackageManager.ApplicationInfoFlags.of(PackageManager.GET_META_DATA.toLong())
+            )
+        } else {
+            @Suppress("DEPRECATION")
+            packageManager.getApplicationInfo(androidAppContext.packageName, PackageManager.GET_META_DATA)
+        }
+        appInfo.metaData?.getBoolean("com.r3ap3redit.anisurgex.QUEST_BUILD") == true
+    }.getOrDefault(false)
+}
 actual val isAndroidTvPlatform: Boolean
     get() {
         val uiModeManager = androidAppContext.getSystemService(Context.UI_MODE_SERVICE) as? UiModeManager

@@ -796,6 +796,21 @@ private class AndroidCastController(private val appContext: Context) {
 
 @Composable
 actual fun rememberCastManager(): CastManager {
+    if (isQuestBuild) {
+        return remember {
+            CastManager(
+                isAvailable = false,
+                showDevicePicker = {},
+                castMedia = {},
+                play = {},
+                pause = {},
+                seek = {},
+                stop = {},
+                disconnect = {},
+                state = { CastSessionState() },
+            )
+        }
+    }
     val context = LocalContext.current
     val activity = remember(context) { context.findActivity() }
     val controller = remember { AndroidCastController(context.applicationContext) }

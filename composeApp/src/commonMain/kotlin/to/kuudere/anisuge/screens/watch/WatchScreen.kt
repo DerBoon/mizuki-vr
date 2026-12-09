@@ -1767,9 +1767,9 @@ private fun AndroidWatchPageLayout(
     var downloadSheetOpen by remember { mutableStateOf(false) }
     var showMegaplayReportDialog by remember { mutableStateOf(false) }
     var activePlayerState by remember(uiState.playbackGeneration) { mutableStateOf<VideoPlayerState?>(null) }
-    val launchExternalPlayer = rememberExternalPlayerLauncher(viewModel) {
+    val launchExternalPlayer: (() -> Unit)? = rememberExternalPlayerLauncher(viewModel) {
         activePlayerState?.takeIf { it.hasLoadedMedia }?.let { it.seekTarget ?: it.position }
-    }
+    }.takeUnless { com.r3ap3redit.anisurgex.platform.isQuestBuild }
     val playerKey = "$animeId-${uiState.currentEpisodeNumber}-${offlinePath ?: "online"}"
 
     val activeWatchLang = uiState.targetLang ?: if (uiState.defaultLang) "dub" else "sub"
@@ -3471,9 +3471,9 @@ fun WatchVideoPlayer(
         viewModel.addExternalSubtitle(path, name)
     }
     var externalHandoffPlayerState by remember(uiState.playbackGeneration) { mutableStateOf<VideoPlayerState?>(null) }
-    val launchExternalPlayer = rememberExternalPlayerLauncher(viewModel) {
+    val launchExternalPlayer: (() -> Unit)? = rememberExternalPlayerLauncher(viewModel) {
         externalHandoffPlayerState?.takeIf { it.hasLoadedMedia }?.let { it.seekTarget ?: it.position }
-    }
+    }.takeUnless { com.r3ap3redit.anisurgex.platform.isQuestBuild }
     // TV has no reliable file picker; keep Captions menu usable without it.
     val onAddExternalSubtitle: (() -> Unit)? =
         if (isAndroidTvPlatform) null else {
