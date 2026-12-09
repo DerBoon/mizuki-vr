@@ -5542,6 +5542,14 @@ private fun PreferencesTab(
             ) {
                 ExternalPlayerPreferences()
             }
+        } else {
+            SettingCard(
+                title = "VR panel",
+                description = "Follow mode, size, position and opacity",
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                com.r3ap3redit.anisurgex.platform.QuestPanelSettingsSection()
+            }
         }
 
         if (isAndroidPlatform || isDesktopPlatform) {
@@ -6961,6 +6969,9 @@ private fun MobilePreferencesContent(
         if (!com.r3ap3redit.anisurgex.platform.isQuestBuild) {
             Text("External player", color = TEXT, fontSize = 16.sp, fontWeight = FontWeight.Medium)
             ExternalPlayerPreferences(modifier = Modifier.padding(top = 12.dp))
+            HorizontalDivider(thickness = 1.dp, color = BORDER, modifier = Modifier.padding(vertical = 16.dp))
+        } else {
+            com.r3ap3redit.anisurgex.platform.QuestPanelSettingsSection()
             HorizontalDivider(thickness = 1.dp, color = BORDER, modifier = Modifier.padding(vertical = 16.dp))
         }
 

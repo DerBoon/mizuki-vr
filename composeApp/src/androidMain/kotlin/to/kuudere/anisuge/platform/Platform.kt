@@ -107,6 +107,8 @@ actual fun LockScreenOrientation(landscape: Boolean) {
 
 @Composable
 actual fun LockScreenOrientation(mode: ScreenOrientationMode) {
+    // Quest panel: orientation locks letterbox the app into a portrait phone shape.
+    if (isQuestBuild) return
     val context = LocalContext.current
     val activity = context.findActivity()
     DisposableEffect(mode) {

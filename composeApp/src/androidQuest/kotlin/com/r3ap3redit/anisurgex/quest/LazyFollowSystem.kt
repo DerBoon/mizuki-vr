@@ -23,6 +23,8 @@ import kotlin.math.sqrt
 class LazyFollowSystem(
     var distanceMeters: Float = 1.1f,
     var dropMeters: Float = 0.12f,
+    /** Horizontal offset, metres (positive = right). */
+    var sideMeters: Float = 0f,
     var yawDeadZoneDeg: Float = 25f,
     var moveDeadZoneMeters: Float = 0.35f,
     var smoothing: Float = 4f,
@@ -43,6 +45,11 @@ class LazyFollowSystem(
         placed = false
     }
 
+    /** Glide to the (changed) target position even if it is inside the dead zone. */
+    fun nudge() {
+        catchingUp = true
+    }
+
     override fun execute() {
         val now = System.nanoTime()
         val dt = if (lastFrameNanos == 0L) 0f else ((now - lastFrameNanos) / 1_000_000_000f).coerceIn(0f, 0.1f)
@@ -58,10 +65,12 @@ class LazyFollowSystem(
         if (flatLen < 1e-3f) return
         val dir = Vector3(flat.x / flatLen, 0f, flat.z / flatLen)
 
+        // Right-hand vector of the yaw direction (Forward = +Z, Right = +X).
+        val right = Vector3(dir.z, 0f, -dir.x)
         val desired = Vector3(
-            headPose.t.x + dir.x * distanceMeters,
+            headPose.t.x + dir.x * distanceMeters + right.x * sideMeters,
             headPose.t.y - dropMeters,
-            headPose.t.z + dir.z * distanceMeters,
+            headPose.t.z + dir.z * distanceMeters + right.z * sideMeters,
         )
 
         if (!placed) {
@@ -74,11 +83,14 @@ class LazyFollowSystem(
 
         val current = entity.tryGetComponent<Transform>()?.transform ?: return
 
-        // Angle between "head -> panel" and the head's yaw direction.
+        // Angle between "head -> panel" and "head -> desired spot".
+        val toDesired = Vector3(desired.x - headPose.t.x, 0f, desired.z - headPose.t.z)
+        val toDesiredLen = sqrt(toDesired.x * toDesired.x + toDesired.z * toDesired.z)
+        val aim = if (toDesiredLen < 1e-3f) dir else Vector3(toDesired.x / toDesiredLen, 0f, toDesired.z / toDesiredLen)
         val toPanel = Vector3(current.t.x - headPose.t.x, 0f, current.t.z - headPose.t.z)
         val toPanelLen = sqrt(toPanel.x * toPanel.x + toPanel.z * toPanel.z)
         val yawOffDeg = if (toPanelLen < 1e-3f) 180f else {
-            val cos = ((toPanel.x * dir.x + toPanel.z * dir.z) / toPanelLen).coerceIn(-1f, 1f)
+            val cos = ((toPanel.x * aim.x + toPanel.z * aim.z) / toPanelLen).coerceIn(-1f, 1f)
             Math.toDegrees(acos(cos).toDouble()).toFloat()
         }
         val dx = desired.x - current.t.x

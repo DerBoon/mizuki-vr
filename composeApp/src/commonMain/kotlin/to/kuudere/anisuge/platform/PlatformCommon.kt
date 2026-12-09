@@ -14,6 +14,15 @@ expect val isAndroidTvPlatform: Boolean
 expect val isQuestBuild: Boolean
 
 /**
+ * Keyboard type for password fields. On Quest the system keyboard does not deliver input to
+ * password-type fields inside the embedded panel, so a plain text keyboard is used there
+ * (the field is still masked via PasswordVisualTransformation).
+ */
+val passwordKeyboardType: androidx.compose.ui.text.input.KeyboardType
+    get() = if (isQuestBuild) androidx.compose.ui.text.input.KeyboardType.Text
+    else androidx.compose.ui.text.input.KeyboardType.Password
+
+/**
  * True when the OS window manager draws the titlebar (minimize / maximize / close).
  * In-app window chrome (DesktopTitleBar, WindowManagementButtons, drag areas) no-ops
  * so the native − □ × are not duplicated inside the app.

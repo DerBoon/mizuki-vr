@@ -1379,7 +1379,7 @@ private fun AuthForm(
                 placeholder = "Password",
                 leadingIcon = Icons.Outlined.Lock,
                 isPassword = true,
-                keyboardType = KeyboardType.Password,
+                keyboardType = com.r3ap3redit.anisurgex.platform.passwordKeyboardType,
                 imeAction = when (state.mode) {
                     AuthMode.RESET_PASSWORD, AuthMode.REGISTER -> ImeAction.Next
                     else -> ImeAction.Done
@@ -1409,7 +1409,7 @@ private fun AuthForm(
                 placeholder = "Confirm password",
                 leadingIcon = Icons.Outlined.Lock,
                 isPassword = true,
-                keyboardType = KeyboardType.Password,
+                keyboardType = com.r3ap3redit.anisurgex.platform.passwordKeyboardType,
                 imeAction = ImeAction.Done,
                 onImeAction = { viewModel.submit() },
                 isMobile = isMobile,

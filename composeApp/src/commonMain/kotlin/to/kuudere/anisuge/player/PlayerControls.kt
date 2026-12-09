@@ -718,6 +718,20 @@ fun PlayerControls(
                                         Icon(getPictureInPictureIcon(), "Picture in picture", tint = chromeIcon, modifier = Modifier.size(18.dp))
                                     }
                                 }
+                                if (isFullscreen && !simple && com.r3ap3redit.anisurgex.platform.isQuestBuild) {
+                                    val questPanel by com.r3ap3redit.anisurgex.platform.QuestPanelSettings.config.collectAsState()
+                                    IconButton(
+                                        onClick = { com.r3ap3redit.anisurgex.platform.QuestPanelSettings.toggleFollow(); recordInteraction(forceShow = false) },
+                                        modifier = Modifier.size(34.dp),
+                                    ) {
+                                        Icon(
+                                            Icons.Default.PushPin,
+                                            if (questPanel.followEnabled) "Anchor window" else "Follow me",
+                                            tint = if (questPanel.followEnabled) chromeIcon else MizukiChrome.AmberLight,
+                                            modifier = Modifier.size(18.dp),
+                                        )
+                                    }
+                                }
                                 if ((isFullscreen || com.r3ap3redit.anisurgex.platform.isDesktopPlatform) && !simple && castManager?.isAvailable == true && onCastClick != null) {
                                     IconButton(
                                         onClick = { onCastClick(); recordInteraction(forceShow = false) },
@@ -1459,6 +1473,16 @@ fun PlayerControls(
                                             iconSize = 18.dp,
                                             onClick = { onCaptionsClick(); recordInteraction(forceShow = false) },
                                         )
+                                        if (com.r3ap3redit.anisurgex.platform.isQuestBuild) {
+                                            val questPanel by com.r3ap3redit.anisurgex.platform.QuestPanelSettings.config.collectAsState()
+                                            MizukiGlassIconButton(
+                                                icon = Icons.Default.PushPin,
+                                                contentDescription = if (questPanel.followEnabled) "Anchor window" else "Follow me",
+                                                active = !questPanel.followEnabled,
+                                                iconSize = 18.dp,
+                                                onClick = { com.r3ap3redit.anisurgex.platform.QuestPanelSettings.toggleFollow(); recordInteraction(forceShow = false) },
+                                            )
+                                        }
                                         if (castManager?.isAvailable == true && onCastClick != null) {
                                             MizukiGlassIconButton(
                                                 icon = if (castSession.isConnected || castSession.isCasting) {

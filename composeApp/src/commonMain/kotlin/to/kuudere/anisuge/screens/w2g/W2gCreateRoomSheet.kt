@@ -174,7 +174,7 @@ fun W2gCreateRoomSheet(
                             visualTransformation = if (showPassword) VisualTransformation.None
                             else PasswordVisualTransformation(),
                             keyboardOptions = KeyboardOptions(
-                                keyboardType = KeyboardType.Password,
+                                keyboardType = com.r3ap3redit.anisurgex.platform.passwordKeyboardType,
                                 imeAction = ImeAction.Done,
                             ),
                             keyboardActions = KeyboardActions(onDone = { focusManager.safeClearFocus() }),

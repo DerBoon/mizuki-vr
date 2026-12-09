@@ -814,7 +814,7 @@ private fun SecurityField(
     onValueChange: (String) -> Unit,
     label: String,
     password: Boolean,
-    keyboardType: KeyboardType = if (password) KeyboardType.Password else KeyboardType.Text,
+    keyboardType: KeyboardType = if (password) com.r3ap3redit.anisurgex.platform.passwordKeyboardType else KeyboardType.Text,
 ) {
     OutlinedTextField(
         value = value,

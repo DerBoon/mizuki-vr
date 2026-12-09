@@ -631,7 +631,9 @@ actual fun WebViewVideoPlayerSurface(
                     val controller = androidx.core.view.WindowInsetsControllerCompat(activity.window, decor)
                     previousBarsBehavior = controller.systemBarsBehavior
                     previousRequestedOrientation = activity.requestedOrientation
-                    activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+                    if (!com.r3ap3redit.anisurgex.platform.isQuestBuild) {
+                        activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+                    }
                     view.setBackgroundColor(AndroidColor.BLACK)
                     decor.addView(
                         view,
