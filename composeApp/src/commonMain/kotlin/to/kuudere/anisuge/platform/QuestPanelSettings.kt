@@ -53,8 +53,8 @@ data class QuestPanelConfig(
         const val SCALE_MAX = 1.8f
         const val DISTANCE_MIN = 0.6f
         const val DISTANCE_MAX = 2.5f
-        const val HEIGHT_MIN = -0.6f
-        const val HEIGHT_MAX = 0.4f
+        const val HEIGHT_MIN = -0.8f
+        const val HEIGHT_MAX = 0.8f
         const val SIDE_MIN = -0.8f
         const val SIDE_MAX = 0.8f
         const val OPACITY_MIN = 0.25f

@@ -116,12 +116,16 @@ class LazyFollowSystem(
         return Pose(position, Quaternion.lookRotationAroundY(lookDir))
     }
 
+    /**
+     * World-space head pose. Uses the scene's viewer pose (same space as panel transforms);
+     * the avatar head entity's transform turned out to be offset (panel ended up far too low).
+     */
     private fun headPose(): Pose? {
-        val head = systemManager
-            .tryFindSystem<PlayerBodyAttachmentSystem>()
-            ?.tryGetLocalPlayerAvatarBody()
-            ?.head
-        val pose = head?.tryGetComponent<Transform>()?.transform ?: return null
+        val pose = runCatching { getScene().getViewerPose() }.getOrNull()
+            ?: systemManager.tryFindSystem<PlayerBodyAttachmentSystem>()
+                ?.tryGetLocalPlayerAvatarBody()?.head
+                ?.tryGetComponent<Transform>()?.transform
+            ?: return null
         if (pose == Pose()) return null
         return pose
     }
